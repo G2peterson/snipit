@@ -3,437 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f1610">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>BookHoe Scout</title>
-<style>
-:root{
-  --soil:#1f1610; --soil2:#2c2018; --card:#382a1f; --line:#5a4432;
-  --cream:#f3e7cf; --muted:#c9b79a; --gold:#e0a93f; --brick:#b5452f;
-  --go:#3fae6a; --maybe:#e0a93f;
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--soil);color:var(--cream);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--soil);border-bottom:1px solid var(--line);padding:10px 14px 0}
-h1{margin:0;font:800 22px/1.1 Georgia,serif;color:var(--gold);letter-spacing:.5px}
-h1 small{display:block;font:500 12px system-ui;color:var(--muted);letter-spacing:0}
-nav{display:flex;gap:4px;margin-top:10px}
-nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font-weight:700;padding:10px 0;font-size:15px}
-nav button.on{color:var(--cream);border-color:var(--gold)}
-main{padding:14px;max-width:720px;margin:0 auto}
-section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{background:var(--gold);color:#1b120b;border:0;border-radius:10px;padding:12px 14px;font-weight:800;font-size:15px}
-.btn.alt{background:var(--soil2);color:var(--cream);border:1px solid var(--line)}
-.btn.red{background:var(--brick);color:#fff}
-.btn.sm{padding:7px 10px;font-size:13px;border-radius:8px}
-.btn:disabled{opacity:.5}
-input,textarea,select{width:100%;background:var(--soil2);color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px}
-textarea{min-height:140px;font-family:ui-monospace,monospace;font-size:14px}
-label{font-size:13px;color:var(--muted);display:block;margin:8px 0 4px}
-video{width:100%;border-radius:10px;background:#000;max-height:46vh;object-fit:cover}
-.hide{display:none!important}
-.muted{color:var(--muted);font-size:13px}
-.banner{border-radius:10px;padding:12px;font-weight:800;font-size:18px;margin-bottom:10px}
-.banner.go{background:var(--go);color:#06210f}
-.banner.maybe{background:var(--maybe);color:#2a1a05}
-.banner.no{background:var(--soil2);color:var(--muted);font-weight:600;font-size:15px}
-.book{display:flex;gap:10px}
-.book img{width:64px;height:96px;object-fit:cover;border-radius:4px;background:var(--soil2);flex:none}
-.book .t{font-weight:700}
-.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.links a{color:var(--gold);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;text-decoration:none}
-.badge{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
-.badge.go{background:var(--go);color:#06210f}.badge.maybe{background:var(--maybe);color:#2a1a05}
-.list .item{border-top:1px solid var(--line);padding:10px 0}
-.list .item:first-child{border-top:0}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--cream);color:var(--soil);padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
-#toast.on{opacity:1}
-.prog{height:6px;background:var(--soil2);border-radius:3px;overflow:hidden;margin-top:8px}
-.prog div{height:100%;width:0;background:var(--gold);transition:width .2s}
-details summary{cursor:pointer;color:var(--muted);font-size:13px}
-pre{white-space:pre-wrap;font-size:12px;color:var(--muted)}
-</style>
+<title>Snip It Salon &amp; Spa</title>
+<meta name="theme-color" content="#262c14">
+<meta name="description" content="Snip It Salon & Spa: hair, color, spa, lashes and brows. Last-minute Christmas appointments and walk-ins welcome.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <h1>BookHoe Scout <small>We dig up the book you need</small></h1>
-  <nav>
-    <button data-tab="scan" class="on">Scan</button>
-    <button data-tab="wanted">Wanted <span id="wantCount"></span></button>
-    <button data-tab="haul">Haul <span id="haulCount"></span></button>
-  </nav>
-</header>
+<div class="phone">
 
-<main>
-<!-- ============ SCAN ============ -->
-<section id="scan" class="on">
-  <div class="card">
-    <div class="row">
-      <button class="btn" id="camBtn">Start barcode camera</button>
-      <button class="btn alt hide" id="camStop">Stop</button>
+<main class="track" id="track">
+
+  <!-- ========== INFO (swipe left from Home) ========== -->
+  <section class="panel scroll" id="info" aria-label="Info">
+    <div class="pad">
+      <div class="wwn" data-site="snipit"></div>
+
+      <h2 class="title">Visit Us</h2>
+      <div class="rows">
+        <a class="row" data-href="tel"><span class="ico">☎</span><span data-fill="phoneShow"></span></a>
+        <a class="row" data-href="sms"><span class="ico">✉</span><span>Text us to book</span></a>
+        <a class="row" data-href="map"><span class="ico">⌖</span><span data-fill="address"></span></a>
+        <div class="row"><span class="ico">◷</span><span data-fill="hours"></span></div>
+      </div>
+
+      <h2 class="title">The Fine Print</h2>
+      <dl class="faq">
+        <dt>Walk-ins?</dt><dd>Always welcome. Appointments get first priority during the holiday rush.</dd>
+        <dt>Cancellations</dt><dd>Please give us 24 hours' notice so we can offer your spot to someone else.</dd>
+        <dt>Prices</dt><dd>Prices shown are starting prices. Final price depends on hair length, thickness and time needed.</dd>
+        <dt>Gift cards</dt><dd>Gift cards are not redeemable for cash.</dd>
+      </dl>
+      <p class="small"><b>Privacy:</b> this site uses no tracking cookies and collects no personal information. Calls, texts and bookings go straight to the salon.</p>
+      <p class="small center">© <span data-fill="year"></span> <span data-fill="name"></span>. All rights reserved.<br>Website by WebWalker LLC</p>
     </div>
-    <video id="video" class="hide" playsinline muted></video>
-    <p class="muted" id="camNote">Point at the barcode on the back cover. It matches against your Wanted list automatically.</p>
-  </div>
+  </section>
 
-  <div class="card">
-    <label>Type or paste an ISBN</label>
-    <div class="row">
-      <input id="isbnIn" inputmode="numeric" placeholder="978…" style="flex:1">
-      <button class="btn" id="isbnGo">Check</button>
+  <!-- ========== HOME ========== -->
+  <section class="panel home" id="home" aria-label="Home">
+    <h1 class="sr">Snip It Salon &amp; Spa</h1>
+    <a class="call-top" data-href="tel" aria-label="Call the salon">☎</a>
+    <img class="logo" src="logo.jpg" alt="Snip It Salon and Spa logo: gold lettering, pink scissors and a pink flower">
+
+    <div class="holiday">
+      <b>🎄 Last-minute Christmas openings</b>
+      <span>Holiday cuts · color · updos · gift cards</span>
     </div>
-  </div>
 
-  <div class="card">
-    <label>Photo of a cover, spine, copyright page, or shelf</label>
-    <input type="file" id="photoIn" accept="image/*" capture="environment">
-    <label style="display:flex;gap:8px;align-items:center;color:var(--cream)"><input type="checkbox" id="rotate" style="width:auto"> Shelf / sideways spines (slower: reads 3 rotations)</label>
-    <div class="prog hide" id="photoProg"><div></div></div>
-    <p class="muted">Reads the printed words and looks for your Wanted titles. Works best on clear, close, well-lit photos.</p>
-  </div>
+    <div class="hair" aria-hidden="true"></div>
 
-  <div id="result"></div>
-</section>
-
-<!-- ============ WANTED ============ -->
-<section id="wanted">
-  <div class="card">
-    <b>Load from a screenshot</b>
-    <p class="muted">Screenshot the top-paying books list, load it here, then fix the lines before adding. One book per line, like: <code>Title | 9781234567890 | $28</code>. ISBN and price are optional.</p>
-    <input type="file" id="shotIn" accept="image/*">
-    <div class="prog hide" id="shotProg"><div></div></div>
-    <textarea id="shotText" class="hide" placeholder="Extracted lines appear here"></textarea>
-    <div class="row" style="margin-top:8px">
-      <button class="btn hide" id="shotAdd">Add these lines</button>
-      <button class="btn alt hide" id="shotClear">Clear</button>
+    <div class="welcome">
+      <p class="script">Welcome</p>
+      <p class="tag">Style • Color • Care • Relaxation</p>
     </div>
-  </div>
 
-  <div class="card">
-    <b>Add one by hand</b>
-    <label>Title</label><input id="wTitle">
-    <div class="row">
-      <div style="flex:2"><label>ISBN</label><input id="wIsbn" inputmode="numeric"></div>
-      <div style="flex:1"><label>Offer $</label><input id="wOffer" inputmode="decimal"></div>
+    <a class="book" data-href="book">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-5"/></svg>
+      Book an Appointment
+    </a>
+    <p class="walkin">Walk-Ins Welcome</p>
+    <p class="swipe-hint">swipe ‹ › to explore</p>
+  </section>
+
+  <!-- ========== SALON ========== -->
+  <section class="panel scroll" id="salon" aria-label="Salon">
+    <div class="pad">
+      <h2 class="title big">Salon</h2>
+      <p class="lede">Cuts, color and styling for every holiday party on your calendar.</p>
+      <ul class="menu">
+        <li><b>Women's Cut &amp; Style</b><span data-price="womens"></span></li>
+        <li><b>Men's Cut</b><span data-price="mens"></span></li>
+        <li><b>Kids' Cut</b><span data-price="kids"></span></li>
+        <li><b>All-Over Color</b><span data-price="color"></span></li>
+        <li><b>Highlights / Balayage</b><span data-price="highlights"></span></li>
+        <li><b>Creative &amp; Vivid Color</b><span data-price="vivid"></span></li>
+        <li><b>Blowout</b><span data-price="blowout"></span></li>
+        <li class="star"><b>Holiday Updo</b><span data-price="updo"></span></li>
+      </ul>
+      <p class="small">Starting prices. Ask about time and price for long or thick hair.</p>
+      <a class="book sm" data-href="book">Book Salon Service</a>
     </div>
-    <label>Who's buying / note</label><input id="wNote" placeholder="e.g. World of Books top list">
-    <div class="row" style="margin-top:10px"><button class="btn" id="wAdd">Add to Wanted</button></div>
-  </div>
+  </section>
 
-  <div class="card">
-    <div class="row" style="justify-content:space-between"><b>Wanted list</b>
-      <div class="row">
-        <button class="btn alt sm" id="wExport">Export</button>
-        <label class="btn alt sm" style="margin:0;color:var(--cream)">Import<input type="file" id="wImport" accept=".json" class="hide"></label>
-        <button class="btn red sm" id="wClearAll">Clear</button>
+  <!-- ========== SPA ========== -->
+  <section class="panel scroll" id="spa" aria-label="Spa">
+    <div class="pad">
+      <h2 class="title big">Spa</h2>
+      <p class="lede">Slow down before the holidays. You've earned it.</p>
+      <ul class="menu">
+        <li><b>Facial</b><span data-price="facial"></span></li>
+        <li><b>Brow Shape &amp; Wax</b><span data-price="brows"></span></li>
+        <li><b>Brow Tint</b><span data-price="browtint"></span></li>
+        <li><b>Lash Lift &amp; Tint</b><span data-price="lashlift"></span></li>
+        <li><b>Lash Extensions (Full Set)</b><span data-price="lashext"></span></li>
+        <li><b>Waxing</b><span data-price="wax"></span></li>
+        <li><b>Manicure</b><span data-price="mani"></span></li>
+        <li><b>Pedicure</b><span data-price="pedi"></span></li>
+      </ul>
+      <a class="book sm" data-href="book">Book Spa Service</a>
+    </div>
+  </section>
+
+  <!-- ========== EXTRAS ========== -->
+  <section class="panel scroll" id="extras" aria-label="Gifts and Extras">
+    <div class="pad">
+      <h2 class="title big">Gifts &amp; Extras</h2>
+      <div class="card gift">
+        <h3>🎁 Gift Cards</h3>
+        <p>The last-minute gift that's never the wrong size. Any amount. Call, text or stop in, and we'll have it ready the same day.</p>
+        <a class="book sm" data-href="tel">Get a Gift Card</a>
+      </div>
+      <div class="card">
+        <h3>✨ Holiday Party Ready</h3>
+        <p>Updo, makeup-ready brows and a fresh manicure, booked together so you're in and out in one visit.</p>
+      </div>
+      <div class="card">
+        <h3>👯 Bring a Friend</h3>
+        <p>Book with a friend or your whole party: moms and daughters, bridal parties, office groups.</p>
+      </div>
+      <div class="card">
+        <h3>📸 Follow Our Work</h3>
+        <p data-fill="social"></p>
       </div>
     </div>
-    <div class="list" id="wantList"></div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ HAUL ============ -->
-<section id="haul">
-  <div class="card">
-    <div class="row" style="justify-content:space-between">
-      <b>Today's haul</b>
-      <div class="row">
-        <button class="btn alt sm" id="hCsv">Export CSV</button>
-        <button class="btn red sm" id="hClear">Clear</button>
-      </div>
-    </div>
-    <p class="muted" id="hSummary"></p>
-    <div class="list" id="haulList"></div>
-  </div>
-</section>
 </main>
-<div id="toast"></div>
 
-<script>
-/* ---------- storage (safe) ---------- */
-const store={
-  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
-  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-};
-let wanted=store.get('bh_wanted',[]);
-let haul=store.get('bh_haul',[]);
-const saveW=()=>{store.set('bh_wanted',wanted);renderWanted()};
-const saveH=()=>{store.set('bh_haul',haul);renderHaul()};
+<nav class="tabs" aria-label="Pages">
+  <button data-go="info"><span>⚖</span>Info</button>
+  <button data-go="home"><span>⌂</span>Home</button>
+  <button data-go="salon"><span>✂</span>Salon</button>
+  <button data-go="spa"><span>❀</span>Spa</button>
+  <button data-go="extras"><span>★</span>Extras</button>
+</nav>
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
-/* ---------- helpers ---------- */
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2200)}
-function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-function loadScript(src){return new Promise((ok,bad)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>bad(new Error('Could not load '+src));document.head.appendChild(s)})}
-
-/* ---------- ISBN ---------- */
-const cleanIsbn=s=>String(s||'').toUpperCase().replace(/[^0-9X]/g,'');
-function valid13(s){if(!/^\d{13}$/.test(s))return false;let t=0;for(let i=0;i<13;i++)t+=(+s[i])*(i%2?3:1);return t%10===0}
-function valid10(s){if(!/^\d{9}[\dX]$/.test(s))return false;let t=0;for(let i=0;i<10;i++)t+=(s[i]==='X'?10:+s[i])*(10-i);return t%11===0}
-function to13(s){
-  s=cleanIsbn(s);
-  if(s.length===13&&valid13(s))return s;
-  if(s.length===10&&valid10(s)){const b='978'+s.slice(0,9);let t=0;for(let i=0;i<12;i++)t+=(+b[i])*(i%2?3:1);return b+((10-t%10)%10)}
-  return null;
-}
-function findIsbns(text){
-  const out=new Set();
-  const re=/(?:97[89][\d\- ]{10,16})|(?:\b\d[\d\- ]{8,11}[\dXx]\b)/g;
-  for(const m of String(text).matchAll(re)){const i=to13(m[0]);if(i)out.add(i)}
-  return [...out];
-}
-
-/* ---------- title matching ---------- */
-const STOP=new Set('the and for with from your edition book books of to in on an a by its this that into vol volume'.split(' '));
-const tokens=s=>String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w));
-function titleScore(want,set){const wt=[...new Set(tokens(want))];if(!wt.length)return 0;let h=0;for(const w of wt)if(set.has(w))h++;return {score:h/wt.length,n:wt.length}}
-
-/* returns [{w, kind:'exact'|'title', score}] */
-function matchWanted({isbn13,text}){
-  const hits=[];
-  if(isbn13)for(const w of wanted)if(w.isbn13&&w.isbn13===isbn13)hits.push({w,kind:'exact',score:1});
-  if(text){
-    const set=new Set(tokens(text));
-    for(const w of wanted){
-      if(hits.some(h=>h.w.id===w.id)||!w.title)continue;
-      const r=titleScore(w.title,set);
-      if(r.score>=0.7&&(r.n>=2||r.score===1))hits.push({w,kind:'title',score:r.score});
-    }
-  }
-  return hits.sort((a,b)=>(b.kind==='exact')-(a.kind==='exact')||b.score-a.score);
-}
-
-/* ---------- book lookup (Open Library, then Google Books) ---------- */
-async function lookup(isbn13){
-  try{
-    const r=await fetch(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn13}&format=json&jscmd=data`);
-    const j=await r.json();const b=j['ISBN:'+isbn13];
-    if(b)return{title:b.title+(b.subtitle?': '+b.subtitle:''),author:(b.authors||[]).map(a=>a.name).join(', '),year:b.publish_date||'',publisher:(b.publishers||[]).map(p=>p.name).join(', ')};
-  }catch(e){}
-  try{
-    const r=await fetch(`https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn13}`);
-    const j=await r.json();const v=j.items&&j.items[0]&&j.items[0].volumeInfo;
-    if(v)return{title:v.title+(v.subtitle?': '+v.subtitle:''),author:(v.authors||[]).join(', '),year:v.publishedDate||'',publisher:v.publisher||''};
-  }catch(e){}
-  return null;
-}
-
-/* ---------- price links ---------- */
-function priceLinks(isbn13,title){
-  const q=encodeURIComponent(isbn13||title||'');
-  const out=[];
-  if(isbn13)out.push(['BookScouter',`https://bookscouter.com/book/${isbn13}`]);
-  out.push(['eBay SOLD',`https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1`]);
-  out.push(['eBay active',`https://www.ebay.com/sch/i.html?_nkw=${q}`]);
-  out.push(['AbeBooks',`https://www.abebooks.com/servlet/SearchResults?kn=${q}`]);
-  out.push(['Amazon',`https://www.amazon.com/s?k=${q}`]);
-  return '<div class="links">'+out.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')+'</div>';
-}
-
-/* ---------- result + haul ---------- */
-function addToHaul(entry){haul.unshift(entry);saveH()}
-function showResult({isbn13,meta,hits,source,ocr}){
-  const top=hits[0];
-  let banner;
-  if(top&&top.kind==='exact'){banner=`<div class="banner go">WANTED — ${top.w.offer?'$'+esc(top.w.offer)+' offer':'on your list'}</div>`;buzz([120,60,120,60,240])}
-  else if(top){banner=`<div class="banner maybe">POSSIBLE MATCH — check edition: “${esc(top.w.title)}”${top.w.offer?' · $'+esc(top.w.offer):''}</div>`;buzz([150,80,150])}
-  else banner=`<div class="banner no">Not on your Wanted list. Check the price links before passing on it.</div>`;
-  const title=meta?.title||(top?top.w.title:'')||'Unidentified';
-  const cover=isbn13?`<img src="https://covers.openlibrary.org/b/isbn/${isbn13}-M.jpg" alt="">`:'';
-  const extra=hits.length>1?`<p class="muted">Other possible matches: ${hits.slice(1,4).map(h=>esc(h.w.title)).join('; ')}</p>`:'';
-  const ocrBlock=ocr?`<details><summary>Text the camera read</summary><pre>${esc(ocr.slice(0,1500))}</pre></details>`:'';
-  $('result').innerHTML=`<div class="card">${banner}
-    <div class="book">${cover}<div>
-      <div class="t">${esc(title)}</div>
-      <div class="muted">${esc(meta?.author||'')}${meta?.year?' · '+esc(meta.year):''}${meta?.publisher?' · '+esc(meta.publisher):''}</div>
-      <div class="muted">${isbn13?'ISBN '+isbn13:'No ISBN read'} · via ${esc(source)}</div>
-    </div></div>
-    ${extra}${priceLinks(isbn13,title)}${ocrBlock}</div>`;
-  addToHaul({id:uid(),t:new Date().toISOString(),isbn13:isbn13||'',title,author:meta?.author||'',year:meta?.year||'',
-    match:top?top.kind:'',matchTitle:top?top.w.title:'',offer:top?top.w.offer||'':'',status:top?'keep':'check',source});
-}
-
-async function processIsbn(raw,source){
-  const isbn13=to13(raw);
-  if(!isbn13){toast('That is not a valid book ISBN');return}
-  $('result').innerHTML='<div class="card muted">Looking up '+isbn13+'…</div>';
-  const meta=await lookup(isbn13);
-  const hits=matchWanted({isbn13,text:meta?meta.title:''});
-  showResult({isbn13,meta,hits,source});
-}
-
-/* ---------- barcode camera ---------- */
-let stream=null,detector=null,zxControls=null,lastCode='',lastAt=0,looping=false;
-function onCode(code){
-  const now=Date.now();if(code===lastCode&&now-lastAt<4000)return;lastCode=code;lastAt=now;
-  if(!to13(code)){toast('Barcode read, but it is not a book ISBN');return}
-  processIsbn(code,'barcode');
-}
-async function startCam(){
-  $('video').classList.remove('hide');$('camBtn').classList.add('hide');$('camStop').classList.remove('hide');
-  try{
-    if('BarcodeDetector' in window){
-      detector=new BarcodeDetector({formats:['ean_13','upc_a','ean_8']});
-      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
-      $('video').srcObject=stream;await $('video').play();looping=true;
-      const tick=async()=>{if(!looping)return;try{const r=await detector.detect($('video'));if(r[0])onCode(r[0].rawValue)}catch(e){}setTimeout(tick,250)};tick();
-    }else{
-      $('camNote').textContent='Loading scanner…';
-      await loadScript('https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js');
-      const reader=new ZXing.BrowserMultiFormatReader();
-      zxControls=reader;
-      reader.decodeFromVideoDevice(null,'video',(res)=>{if(res)onCode(res.getText())});
-      $('camNote').textContent='Point at the barcode on the back cover.';
-    }
-  }catch(e){toast('Camera not available: '+e.message);stopCam()}
-}
-function stopCam(){
-  looping=false;
-  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
-  if(zxControls){try{zxControls.reset()}catch(e){}zxControls=null}
-  $('video').classList.add('hide');$('camBtn').classList.remove('hide');$('camStop').classList.add('hide');
-}
-$('camBtn').onclick=startCam;$('camStop').onclick=stopCam;
-$('isbnGo').onclick=()=>processIsbn($('isbnIn').value,'typed');
-$('isbnIn').onkeydown=e=>{if(e.key==='Enter')processIsbn($('isbnIn').value,'typed')};
-
-/* ---------- OCR ---------- */
-async function ensureTess(){if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js')}
-async function toCanvas(file,deg){
-  const bmp=await createImageBitmap(file);
-  const scale=Math.min(1,2000/Math.max(bmp.width,bmp.height));
-  const w=Math.round(bmp.width*scale),h=Math.round(bmp.height*scale);
-  const c=document.createElement('canvas');const sw=deg%180!==0;
-  c.width=sw?h:w;c.height=sw?w:h;const x=c.getContext('2d');
-  x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);x.drawImage(bmp,-w/2,-h/2,w,h);
-  return c;
-}
-async function ocr(file,degs,progEl){
-  await ensureTess();
-  progEl.classList.remove('hide');const bar=progEl.firstElementChild;let text='';
-  for(let i=0;i<degs.length;i++){
-    const c=await toCanvas(file,degs[i]);
-    const r=await Tesseract.recognize(c,'eng',{logger:m=>{if(m.status==='recognizing text')bar.style.width=((i+m.progress)/degs.length*100)+'%'}});
-    text+='\n'+r.data.text;
-  }
-  bar.style.width='100%';setTimeout(()=>progEl.classList.add('hide'),400);
-  return text;
-}
-
-$('photoIn').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;e.target.value='';
-  $('result').innerHTML='<div class="card muted">Reading photo…</div>';
-  // 1) try a barcode in the photo
-  if('BarcodeDetector' in window){
-    try{const d=new BarcodeDetector({formats:['ean_13','upc_a']});const r=await d.detect(await createImageBitmap(f));
-      if(r[0]&&to13(r[0].rawValue))return processIsbn(r[0].rawValue,'photo barcode');}catch(err){}
-  }
-  // 2) read the text
-  try{
-    const text=await ocr(f,$('rotate').checked?[0,90,270]:[0],$('photoProg'));
-    const isbns=findIsbns(text);
-    if(isbns.length){const meta=await lookup(isbns[0]);const hits=matchWanted({isbn13:isbns[0],text:text+' '+(meta?.title||'')});return showResult({isbn13:isbns[0],meta,hits,source:'photo text (ISBN)',ocr:text})}
-    const hits=matchWanted({text});
-    showResult({isbn13:'',meta:null,hits,source:'photo text',ocr:text});
-  }catch(err){$('result').innerHTML='<div class="card">Could not read the photo: '+esc(err.message)+'</div>'}
-};
-
-/* ---------- Wanted: screenshot import ---------- */
-$('shotIn').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;e.target.value='';
-  try{
-    const text=await ocr(f,[0],$('shotProg'));
-    const lines=text.split('\n').map(s=>s.trim()).filter(s=>s.length>3);
-    $('shotText').value=lines.join('\n');
-    ['shotText','shotAdd','shotClear'].forEach(id=>$(id).classList.remove('hide'));
-    toast('Check the lines, delete junk, then Add');
-  }catch(err){toast('Could not read screenshot')}
-};
-function parseLine(line){
-  const isbns=findIsbns(line);
-  const pm=[...line.matchAll(/\$\s?(\d+(?:\.\d{1,2})?)/g)].pop();
-  let title=line.split('|')[0];
-  title=title.replace(/\$\s?\d+(?:\.\d{1,2})?/g,'').replace(/97[89][\d\- ]{10,16}/g,'').replace(/\s{2,}/g,' ').trim();
-  if(!title&&!isbns.length)return null;
-  return{id:uid(),title,isbn13:isbns[0]||'',offer:pm?pm[1]:'',note:'screenshot',added:new Date().toISOString()};
-}
-$('shotAdd').onclick=()=>{
-  const items=$('shotText').value.split('\n').map(parseLine).filter(Boolean);
-  wanted.push(...items);saveW();toast(`Added ${items.length} books`);$('shotClear').onclick();
-};
-$('shotClear').onclick=()=>{$('shotText').value='';['shotText','shotAdd','shotClear'].forEach(id=>$(id).classList.add('hide'))};
-$('wAdd').onclick=()=>{
-  const isbn13=$('wIsbn').value?to13($('wIsbn').value):'';
-  if($('wIsbn').value&&!isbn13)return toast('That ISBN does not check out');
-  if(!$('wTitle').value.trim()&&!isbn13)return toast('Need a title or ISBN');
-  wanted.push({id:uid(),title:$('wTitle').value.trim(),isbn13:isbn13||'',offer:$('wOffer').value.replace(/[^\d.]/g,''),note:$('wNote').value.trim(),added:new Date().toISOString()});
-  ['wTitle','wIsbn','wOffer','wNote'].forEach(id=>$(id).value='');saveW();toast('Added');
-};
-function renderWanted(){
-  $('wantCount').textContent=wanted.length?`(${wanted.length})`:'';
-  $('wantList').innerHTML=wanted.length?wanted.map(w=>`<div class="item">
-    <div class="row" style="justify-content:space-between;align-items:flex-start">
-      <div style="flex:1"><b>${esc(w.title||'(no title)')}</b>${w.offer?` <span class="badge go">$${esc(w.offer)}</span>`:''}
-      <div class="muted">${w.isbn13||'no ISBN'}${w.note?' · '+esc(w.note):''}</div></div>
-      <button class="btn alt sm" data-del="${w.id}">✕</button></div>
-    ${priceLinks(w.isbn13,w.title)}</div>`).join(''):'<p class="muted">Nothing yet. Load a screenshot of the top-paying list or add books by hand.</p>';
-}
-$('wantList').onclick=e=>{const id=e.target.dataset.del;if(id){wanted=wanted.filter(w=>w.id!==id);saveW()}};
-$('wClearAll').onclick=()=>{if(wanted.length&&confirmInline('wClearAll')){wanted=[];saveW()}};
-$('wExport').onclick=()=>download('bookhoe-wanted.json',JSON.stringify(wanted,null,2),'application/json');
-$('wImport').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());if(Array.isArray(arr)){wanted.push(...arr.map(w=>({...w,id:uid()})));saveW();toast(`Imported ${arr.length}`)}}catch(err){toast('Not a Wanted file')}e.target.value=''};
-
-/* ---------- Haul ---------- */
-function renderHaul(){
-  $('haulCount').textContent=haul.length?`(${haul.length})`:'';
-  const exact=haul.filter(h=>h.match==='exact');
-  const sum=exact.reduce((a,h)=>a+(parseFloat(h.offer)||0),0);
-  $('hSummary').textContent=haul.length?`${haul.length} checked · ${exact.length} exact matches · $${sum.toFixed(2)} in matched offers`:'';
-  $('haulList').innerHTML=haul.length?haul.map(h=>`<div class="item">
-    <div class="row" style="justify-content:space-between;align-items:flex-start">
-      <div style="flex:1"><b>${esc(h.title)}</b>
-        ${h.match==='exact'?'<span class="badge go">WANTED</span>':h.match==='title'?'<span class="badge maybe">MAYBE</span>':''}
-        ${h.offer?` <span class="muted">$${esc(h.offer)}</span>`:''}
-        <div class="muted">${h.isbn13||'no ISBN'} · ${new Date(h.t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</div></div>
-      <button class="btn alt sm" data-hdel="${h.id}">✕</button></div>
-    <div class="row" style="margin-top:6px">
-      <select data-st="${h.id}" style="flex:1">
-        ${['check','keep','sell to buyback','list myself','donate','pass'].map(s=>`<option ${h.status===s?'selected':''}>${s}</option>`).join('')}
-      </select>
-      <input data-sold="${h.id}" placeholder="Sold $" inputmode="decimal" value="${esc(h.sold||'')}" style="flex:0 0 96px">
-    </div>
-    ${priceLinks(h.isbn13,h.title)}</div>`).join(''):'<p class="muted">Every book you check lands here.</p>';
-}
-$('haulList').onclick=e=>{const id=e.target.dataset.hdel;if(id){haul=haul.filter(h=>h.id!==id);saveH()}};
-$('haulList').onchange=e=>{
-  const st=e.target.dataset.st,so=e.target.dataset.sold;
-  const h=haul.find(x=>x.id===(st||so));if(!h)return;
-  if(st)h.status=e.target.value;if(so)h.sold=e.target.value.replace(/[^\d.]/g,'');
-  store.set('bh_haul',haul);
-};
-$('hClear').onclick=()=>{if(haul.length&&confirmInline('hClear')){haul=[];saveH()}};
-$('hCsv').onclick=()=>{
-  const cols=['t','isbn13','title','author','year','match','matchTitle','offer','status','sold','source'];
-  const csv=[cols.join(',')].concat(haul.map(h=>cols.map(c=>`"${String(h[c]??'').replace(/"/g,'""')}"`).join(','))).join('\n');
-  download('bookhoe-haul.csv',csv,'text/csv');
-};
-
-/* tap twice to confirm (no browser dialogs) */
-function confirmInline(id){const b=$(id);if(b.dataset.armed){delete b.dataset.armed;b.textContent='Clear';return true}
-  b.dataset.armed='1';b.textContent='Tap again';setTimeout(()=>{delete b.dataset.armed;b.textContent='Clear'},3000);return false}
-function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-
-/* ---------- tabs ---------- */
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab));
-  if(b.dataset.tab!=='scan')stopCam();
-});
-renderWanted();renderHaul();
-</script>
+</div>
+<script src="script.js"></script>
+<script src="webwalker.js"></script>
 </body>
 </html>

@@ -4,147 +4,310 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Snip It Salon &amp; Spa</title>
-<meta name="theme-color" content="#262c14">
-<meta name="description" content="Snip It Salon & Spa: hair, color, spa, lashes and brows. Last-minute Christmas appointments and walk-ins welcome.">
-<link rel="icon" href="logo.jpg">
+<meta name="theme-color" content="#1b1d06">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* SNIP IT SALON & SPA — mock-up by WebWalker LLC
+   Pages: Info <- Home -> Salon -> Spa */
+:root{
+  --bg:#1b1d06;--bg2:#2c2f0e;--panel:rgba(60,62,22,.55);
+  --gold:#ecdcb0;--gold2:#c9ab6e;--line:rgba(214,190,130,.55);
+  --peach:#e9a88c;--peach-dark:#d98f72;--ink:#1d1a10;
+  --navh:118px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0e0f03;color:var(--gold);font-family:Lato,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:flex;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+
+.app{position:relative;width:100%;max-width:480px;height:100dvh;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 25%,#3a3d13 0%,var(--bg2) 35%,var(--bg) 75%)}
+.app::after{content:"";position:absolute;inset:8px;border:1.5px solid var(--line);border-radius:22px;pointer-events:none;z-index:30}
+
+.topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:22px 24px 0;z-index:20;pointer-events:none}
+.topbar button,.topbar a{pointer-events:auto;width:46px;height:46px;display:grid;place-items:center;border-radius:12px}
+
+.pages{position:absolute;inset:0 0 var(--navh) 0;display:flex;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;
+  overflow-y:auto;overflow-x:hidden;padding:64px 22px 18px;scrollbar-width:none}
+.page::-webkit-scrollbar{display:none}
+
+.script{font-family:"Great Vibes",cursive;font-weight:400;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600}
+.ruled{display:flex;align-items:center;gap:14px;justify-content:center}
+.ruled::before,.ruled::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,var(--line))}
+.ruled::after{background:linear-gradient(270deg,transparent,var(--line))}
+.sample{display:inline-block;font:700 11px Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--peach);border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:middle;font-style:normal}
+
+/* HOME */
+.logo{display:block;margin:0 auto;max-width:70%;max-height:210px;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+.wave{display:block;width:calc(100% + 44px);margin:4px -22px 0;height:34px}
+.hero{display:grid;grid-template-columns:47% 53%;align-items:center;margin-top:-6px;min-height:190px}
+.hair{width:118%;margin-left:-22px;display:block;
+  -webkit-mask-image:radial-gradient(80% 75% at 40% 50%,#000 55%,transparent 100%);
+          mask-image:radial-gradient(80% 75% at 40% 50%,#000 55%,transparent 100%)}
+.services{list-style:none}
+.services li + li{border-top:1px solid rgba(214,190,130,.3)}
+.services a{display:flex;align-items:center;gap:12px;padding:10px 4px;font-size:15.5px}
+.services svg{flex:0 0 32px;height:28px}
+.welcome{text-align:center;margin-top:4px}
+.welcome h1{font-size:70px;line-height:1}
+.tagline{font-size:21px;margin-top:4px}
+.tagline b{font-style:normal;margin:0 8px;font-size:12px;vertical-align:middle}
+.book{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;max-width:370px;margin:16px auto 0;
+  padding:15px 18px;border-radius:999px;background:linear-gradient(180deg,#f0b79c,var(--peach-dark));
+  color:var(--ink);font-size:21px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+.book:active{transform:translateY(1px)}
+.walkins{margin-top:12px;font-size:22px}
+
+/* INFO */
+.aff-label{text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
+.aff{height:34vh;min-height:220px;max-height:300px;margin:0 -22px;display:flex;gap:14px;overflow-x:auto;
+  scroll-snap-type:x mandatory;padding:6px 22px 0;scrollbar-width:none;overscroll-behavior-x:contain}
+.aff::-webkit-scrollbar{display:none}
+.aff a{flex:0 0 78%;scroll-snap-align:center;border:1.5px solid var(--line);border-radius:18px;background:var(--panel);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.aff img{height:72%;max-width:100%;object-fit:contain;border-radius:12px}
+.aff span{font-weight:700;font-size:15px;letter-spacing:.04em}
+.aff-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.aff-dots i{width:7px;height:7px;border-radius:50%;background:rgba(236,220,176,.35)}
+.aff-dots i.on{background:var(--gold)}
+.card{border:1.5px solid var(--line);border-radius:18px;background:var(--panel);padding:16px 18px;margin-top:16px}
+.card h2{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid rgba(214,190,130,.22);font-size:15px}
+.row:first-of-type{border-top:0}
+.row span:last-child{text-align:right;color:#fff6dc}
+.credit{text-align:center;font-size:13px;color:var(--gold2);margin:20px 0 6px}
+.credit a{text-decoration:underline}
+
+/* SALON / SPA placeholders */
+.coming{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.coming svg{width:64px;height:64px}
+.coming h1{font-size:72px;line-height:1}
+.coming p{font-size:22px}
+
+/* NAV */
+.nav{position:absolute;left:0;right:0;bottom:0;height:var(--navh);padding:10px 18px 0;z-index:20}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.btns button{height:68px;border:1.5px solid var(--line);border-radius:16px;background:rgba(40,42,12,.65);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:16px}
+.btns svg{width:30px;height:26px}
+.btns button.on{background:linear-gradient(180deg,#6b6a2a,#4d4d1a);border-color:var(--gold2)}
+.dots{display:flex;justify-content:center;gap:14px;margin-top:12px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#efe6cf;opacity:.85;transition:.2s}
+.dots i.on{background:var(--peach);opacity:1;transform:scale(1.15)}
+
+/* SHEETS */
+.overlay{position:absolute;inset:0;background:rgba(5,6,1,.72);z-index:40;display:none;align-items:flex-end}
+.overlay.open{display:flex}
+.sheet{width:100%;background:linear-gradient(180deg,#34370f,#1d1f07);border-top:1.5px solid var(--line);border-radius:22px 22px 0 0;padding:20px 22px 28px}
+.sheet h3{font-size:44px;text-align:center;margin-bottom:6px}
+.item{display:flex;align-items:center;gap:14px;width:100%;padding:14px 6px;border-top:1px solid rgba(214,190,130,.25);font-size:18px;text-align:left}
+.item svg{width:28px;height:26px}
+.sheet p{text-align:center;font-size:15px;line-height:1.5;margin:6px 0 14px}
+.close{display:block;margin:16px auto 0;padding:10px 26px;border:1.5px solid var(--line);border-radius:999px;font-size:15px}
+
+@media (max-height:700px){
+  .welcome h1{font-size:58px}
+  .logo{max-height:160px}
+  .hero{min-height:160px}
+  .services a{padding:7px 4px;font-size:14.5px}
+}
+@media (min-width:520px){
+  body{align-items:center}
+  .app{height:min(100dvh,940px);border-radius:28px;border:1px solid #333}
+}
+</style>
 </head>
 <body>
-<div class="phone">
 
-<main class="track" id="track">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 32 32"><path d="M5 8h22M5 16h22M5 24h22" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 32 32"><path d="M9 4.5l4 .5 2 6-3 2.2a15 15 0 0 0 6.8 6.8L21 17l6 2 .5 4c0 2-1.8 4-4 4C13.4 27 5 18.6 5 8.5c0-2.2 2-4 4-4z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><circle cx="9" cy="24" r="4"/><circle cx="23" cy="24" r="4"/><path d="M11.5 21L24 3M20.5 21L8 3"/></g></symbol>
+    <symbol id="i-lotus" viewBox="0 0 40 32"><g stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"><path d="M20 6c4 4 5 9 0 18-5-9-4-14 0-18z"/><path d="M20 24c-2-6-6-10-12-11 0 6 4 11 12 11z"/><path d="M20 24c2-6 6-10 12-11 0 6-4 11-12 11z"/><path d="M20 24c-6 0-12-3-16-7 1 5 8 8 16 7zM20 24c6 0 12-3 16-7-1 5-8 8-16 7z"/></g></symbol>
+    <symbol id="i-lash" viewBox="0 0 40 32"><g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M4 12c9 9 23 9 32 0"/><path d="M8 16l-3 5M14 19l-2 5M20 20v5M26 19l2 5M32 16l3 5"/></g></symbol>
+    <symbol id="i-spark" viewBox="0 0 32 32"><g fill="currentColor"><path d="M14 8l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><path d="M24 3l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M25 21l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 32 32"><path d="M5 26C5 13 14 6 28 5c-1 14-9 22-21 21z" fill="currentColor" fill-opacity=".85"/><path d="M5 26L20 13" stroke="#2c2f0e" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-scales" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v23M9 27h14M5 8h22"/><circle cx="16" cy="5" r="1.6" fill="currentColor"/><path d="M8 8l-4 9h8zM24 8l-4 9h8z"/><path d="M3.5 17a4.5 3 0 0 0 9 0M19.5 17a4.5 3 0 0 0 9 0"/></g></symbol>
+    <symbol id="i-home" viewBox="0 0 32 32"><path fill="currentColor" d="M16 4L3 15h4v12h7v-8h4v8h7V15h4z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 12h24M10 3v6M22 3v6M11 20l4 4 7-8"/></g></symbol>
+  </defs>
+</svg>
 
-  <!-- ========== INFO (swipe left from Home) ========== -->
-  <section class="panel scroll" id="info" aria-label="Info">
-    <div class="pad">
-      <div class="wwn" data-site="snipit"></div>
+<div class="app">
 
-      <h2 class="title">Visit Us</h2>
-      <div class="rows">
-        <a class="row" data-href="tel"><span class="ico">☎</span><span data-fill="phoneShow"></span></a>
-        <a class="row" data-href="sms"><span class="ico">✉</span><span>Text us to book</span></a>
-        <a class="row" data-href="map"><span class="ico">⌖</span><span data-fill="address"></span></a>
-        <div class="row"><span class="ico">◷</span><span data-fill="hours"></span></div>
+  <div class="topbar">
+    <button id="menuBtn" aria-label="Menu"><svg width="34" height="34"><use href="#i-menu"/></svg></button>
+    <a href="tel:5555550123" aria-label="Call the salon"><svg width="34" height="34"><use href="#i-phone"/></svg></a>
+  </div>
+
+  <main class="pages" id="pages">
+
+    <!-- PAGE 0: INFO -->
+    <section class="page" aria-label="Info">
+      <div class="aff-label">WebWalker Family</div>
+      <div class="aff" id="aff">
+        <a href="https://dieseldaddisposal.com" target="_blank" rel="noopener">
+          <img src="dieseldad.jpg" alt="Diesel Dad Disposal"><span>Diesel Dad Disposal</span>
+        </a>
+        <a href="https://webwalker.world" target="_blank" rel="noopener">
+          <img src="webwalker.jpg" alt="WebWalker LLC"><span>WebWalker LLC</span>
+        </a>
+        <a href="https://findtoflip.com" target="_blank" rel="noopener">
+          <img src="findtoflip.jpg" alt="FindtoFlip"><span>FindtoFlip</span>
+        </a>
       </div>
+      <div class="aff-dots" id="affDots"><i class="on"></i><i></i><i></i></div>
 
-      <h2 class="title">The Fine Print</h2>
-      <dl class="faq">
-        <dt>Walk-ins?</dt><dd>Always welcome. Appointments get first priority during the holiday rush.</dd>
-        <dt>Cancellations</dt><dd>Please give us 24 hours' notice so we can offer your spot to someone else.</dd>
-        <dt>Prices</dt><dd>Prices shown are starting prices. Final price depends on hair length, thickness and time needed.</dd>
-        <dt>Gift cards</dt><dd>Gift cards are not redeemable for cash.</dd>
-      </dl>
-      <p class="small"><b>Privacy:</b> this site uses no tracking cookies and collects no personal information. Calls, texts and bookings go straight to the salon.</p>
-      <p class="small center">© <span data-fill="year"></span> <span data-fill="name"></span>. All rights reserved.<br>Website by WebWalker LLC</p>
-    </div>
-  </section>
-
-  <!-- ========== HOME ========== -->
-  <section class="panel home" id="home" aria-label="Home">
-    <h1 class="sr">Snip It Salon &amp; Spa</h1>
-    <a class="call-top" data-href="tel" aria-label="Call the salon">☎</a>
-    <img class="logo" src="logo.jpg" alt="Snip It Salon and Spa logo: gold lettering, pink scissors and a pink flower">
-
-    <div class="holiday">
-      <b>🎄 Last-minute Christmas openings</b>
-      <span>Holiday cuts · color · updos · gift cards</span>
-    </div>
-
-    <div class="hair" aria-hidden="true"></div>
-
-    <div class="welcome">
-      <p class="script">Welcome</p>
-      <p class="tag">Style • Color • Care • Relaxation</p>
-    </div>
-
-    <a class="book" data-href="book">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-5"/></svg>
-      Book an Appointment
-    </a>
-    <p class="walkin">Walk-Ins Welcome</p>
-    <p class="swipe-hint">swipe ‹ › to explore</p>
-  </section>
-
-  <!-- ========== SALON ========== -->
-  <section class="panel scroll" id="salon" aria-label="Salon">
-    <div class="pad">
-      <h2 class="title big">Salon</h2>
-      <p class="lede">Cuts, color and styling for every holiday party on your calendar.</p>
-      <ul class="menu">
-        <li><b>Women's Cut &amp; Style</b><span data-price="womens"></span></li>
-        <li><b>Men's Cut</b><span data-price="mens"></span></li>
-        <li><b>Kids' Cut</b><span data-price="kids"></span></li>
-        <li><b>All-Over Color</b><span data-price="color"></span></li>
-        <li><b>Highlights / Balayage</b><span data-price="highlights"></span></li>
-        <li><b>Creative &amp; Vivid Color</b><span data-price="vivid"></span></li>
-        <li><b>Blowout</b><span data-price="blowout"></span></li>
-        <li class="star"><b>Holiday Updo</b><span data-price="updo"></span></li>
-      </ul>
-      <p class="small">Starting prices. Ask about time and price for long or thick hair.</p>
-      <a class="book sm" data-href="book">Book Salon Service</a>
-    </div>
-  </section>
-
-  <!-- ========== SPA ========== -->
-  <section class="panel scroll" id="spa" aria-label="Spa">
-    <div class="pad">
-      <h2 class="title big">Spa</h2>
-      <p class="lede">Slow down before the holidays. You've earned it.</p>
-      <ul class="menu">
-        <li><b>Facial</b><span data-price="facial"></span></li>
-        <li><b>Brow Shape &amp; Wax</b><span data-price="brows"></span></li>
-        <li><b>Brow Tint</b><span data-price="browtint"></span></li>
-        <li><b>Lash Lift &amp; Tint</b><span data-price="lashlift"></span></li>
-        <li><b>Lash Extensions (Full Set)</b><span data-price="lashext"></span></li>
-        <li><b>Waxing</b><span data-price="wax"></span></li>
-        <li><b>Manicure</b><span data-price="mani"></span></li>
-        <li><b>Pedicure</b><span data-price="pedi"></span></li>
-      </ul>
-      <a class="book sm" data-href="book">Book Spa Service</a>
-    </div>
-  </section>
-
-  <!-- ========== EXTRAS ========== -->
-  <section class="panel scroll" id="extras" aria-label="Gifts and Extras">
-    <div class="pad">
-      <h2 class="title big">Gifts &amp; Extras</h2>
-      <div class="card gift">
-        <h3>🎁 Gift Cards</h3>
-        <p>The last-minute gift that's never the wrong size. Any amount. Call, text or stop in, and we'll have it ready the same day.</p>
-        <a class="book sm" data-href="tel">Get a Gift Card</a>
+      <div class="card">
+        <h2>Visit Us <span class="sample">sample</span></h2>
+        <div class="row"><span>Phone</span><span>(555) 555-0123</span></div>
+        <div class="row"><span>Address</span><span>123 Main St, Your Town, OH</span></div>
+        <div class="row"><span>Walk-ins</span><span>Always welcome</span></div>
       </div>
       <div class="card">
-        <h3>✨ Holiday Party Ready</h3>
-        <p>Updo, makeup-ready brows and a fresh manicure, booked together so you're in and out in one visit.</p>
+        <h2>Hours <span class="sample">sample</span></h2>
+        <div class="row"><span>Mon</span><span>Closed</span></div>
+        <div class="row"><span>Tue – Fri</span><span>9:00 am – 7:00 pm</span></div>
+        <div class="row"><span>Sat</span><span>9:00 am – 5:00 pm</span></div>
+        <div class="row"><span>Sun</span><span>Closed</span></div>
       </div>
-      <div class="card">
-        <h3>👯 Bring a Friend</h3>
-        <p>Book with a friend or your whole party: moms and daughters, bridal parties, office groups.</p>
+      <p class="credit">Website by <a href="https://webwalker.world" target="_blank" rel="noopener">WebWalker LLC</a></p>
+    </section>
+
+    <!-- PAGE 1: HOME -->
+    <section class="page" aria-label="Home">
+      <img class="logo" src="logo.jpg" alt="Snip It Salon &amp; Spa">
+      <svg class="wave" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 8 C 90 4, 150 34, 220 26 S 340 4, 400 6" stroke="#d6be82" stroke-width="2" fill="none" opacity=".8"/>
+      </svg>
+      <div class="hero">
+        <img class="hair" src="hair.jpg" alt="">
+        <ul class="services">
+          <li><a href="#" data-go="2"><svg><use href="#i-scissors"/></svg>Hair Services</a></li>
+          <li><a href="#" data-go="3"><svg viewBox="0 0 40 32"><use href="#i-lotus"/></svg>Spa Services</a></li>
+          <li><a href="#" data-go="3"><svg viewBox="0 0 40 32"><use href="#i-lash"/></svg>Lashes &amp; Brows</a></li>
+          <li><a href="#" data-go="2"><svg><use href="#i-spark"/></svg>Color &amp; Creativity</a></li>
+          <li><a href="#" data-go="3"><svg><use href="#i-leaf"/></svg>Relaxation</a></li>
+        </ul>
       </div>
-      <div class="card">
-        <h3>📸 Follow Our Work</h3>
-        <p data-fill="social"></p>
+      <div class="welcome">
+        <div class="ruled"><h1 class="script">Welcome</h1></div>
+        <div class="tagline serif">Style<b>•</b>Color<b>•</b>Care<b>•</b>Relaxation</div>
+        <button class="book" data-open="booking"><svg width="34" height="34"><use href="#i-cal"/></svg>Book an Appointment</button>
+        <div class="ruled walkins serif">Walk-Ins Welcome</div>
       </div>
+    </section>
+
+    <!-- PAGE 2: SALON (next build) -->
+    <section class="page" aria-label="Salon">
+      <div class="coming">
+        <svg><use href="#i-scissors"/></svg>
+        <h1 class="script">Salon</h1>
+        <p class="serif">Hair · Cuts · Color · Styling</p>
+        <span class="sample">page coming next</span>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SPA (next build) -->
+    <section class="page" aria-label="Spa">
+      <div class="coming">
+        <svg viewBox="0 0 40 32"><use href="#i-lotus"/></svg>
+        <h1 class="script">Spa</h1>
+        <p class="serif">Lashes · Brows · Relaxation</p>
+        <span class="sample">page coming next</span>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav">
+    <div class="btns">
+      <button data-go="0"><svg><use href="#i-scales"/></svg>Info</button>
+      <button data-go="1"><svg><use href="#i-home"/></svg>Home</button>
+      <button data-go="2"><svg><use href="#i-scissors"/></svg>Salon</button>
+      <button data-go="3"><svg viewBox="0 0 40 32"><use href="#i-lotus"/></svg>Spa</button>
     </div>
-  </section>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  </nav>
 
-</main>
+  <div class="overlay" id="menu">
+    <div class="sheet">
+      <h3 class="script">Menu</h3>
+      <button class="item" data-go="1"><svg><use href="#i-home"/></svg>Home</button>
+      <button class="item" data-go="2"><svg><use href="#i-scissors"/></svg>Salon</button>
+      <button class="item" data-go="3"><svg viewBox="0 0 40 32"><use href="#i-lotus"/></svg>Spa</button>
+      <button class="item" data-go="0"><svg><use href="#i-scales"/></svg>Info &amp; Hours</button>
+      <a class="item" href="tel:5555550123"><svg><use href="#i-phone"/></svg>Call the Salon</a>
+      <button class="close" data-close>Close</button>
+    </div>
+  </div>
 
-<nav class="tabs" aria-label="Pages">
-  <button data-go="info"><span>⚖</span>Info</button>
-  <button data-go="home"><span>⌂</span>Home</button>
-  <button data-go="salon"><span>✂</span>Salon</button>
-  <button data-go="spa"><span>❀</span>Spa</button>
-  <button data-go="extras"><span>★</span>Extras</button>
-</nav>
-<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-
+  <div class="overlay" id="booking">
+    <div class="sheet">
+      <h3 class="script">Book a Visit</h3>
+      <p>Online booking will live here.<br>For now, give us a call — walk-ins are always welcome.</p>
+      <a class="book" href="tel:5555550123"><svg width="30" height="30"><use href="#i-phone"/></svg>Call to Book</a>
+      <button class="close" data-close>Close</button>
+    </div>
+  </div>
 </div>
-<script src="script.js"></script>
-<script src="webwalker.js"></script>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const pages = $('#pages'), navBtns = $$('.btns button'), dots = $$('#dots i');
+  let current = 1, t;
+
+  function setActive(i){
+    current = i;
+    navBtns.forEach((b, n) => b.classList.toggle('on', n === i));
+    dots.forEach((d, n) => d.classList.toggle('on', n === i));
+  }
+  function goTo(i, smooth = true){
+    i = Math.max(0, Math.min(3, i));
+    pages.scrollTo({ left: i * pages.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    setActive(i);
+  }
+  const closeAll = () => $$('.overlay').forEach(o => o.classList.remove('open'));
+
+  pages.addEventListener('scroll', () => {
+    clearTimeout(t);
+    t = setTimeout(() => setActive(Math.round(pages.scrollLeft / pages.clientWidth)), 60);
+  }, { passive: true });
+  window.addEventListener('resize', () => goTo(current, false));
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') goTo(current + 1);
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+    if (e.key === 'Escape') closeAll();
+  });
+
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]');
+    const open = e.target.closest('[data-open]');
+    if (go){ e.preventDefault(); closeAll(); goTo(+go.dataset.go); }
+    if (open) $('#' + open.dataset.open).classList.add('open');
+    if (e.target.closest('[data-close]') || e.target.classList.contains('overlay')) closeAll();
+  });
+  $('#menuBtn').addEventListener('click', () => $('#menu').classList.add('open'));
+
+  const aff = $('#aff'), affDots = $$('#affDots i');
+  aff.addEventListener('scroll', () => {
+    const n = Math.round(aff.scrollLeft / (aff.scrollWidth - aff.clientWidth || 1) * 2);
+    affDots.forEach((d, k) => d.classList.toggle('on', k === n));
+  }, { passive: true });
+
+  requestAnimationFrame(() => goTo(1, false));
+  window.addEventListener('load', () => goTo(current, false));
+})();
+</script>
 </body>
 </html>
-

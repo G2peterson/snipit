@@ -67,17 +67,18 @@ svg{display:block}
 .walkins{margin-top:12px;font-size:22px}
 
 /* INFO */
-.aff-label{text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
-.aff{height:34vh;min-height:220px;max-height:300px;margin:0 -22px;display:flex;gap:14px;overflow-x:auto;
-  scroll-snap-type:x mandatory;padding:6px 22px 0;scrollbar-width:none;overscroll-behavior-x:contain}
-.aff::-webkit-scrollbar{display:none}
-.aff a{flex:0 0 78%;scroll-snap-align:center;border:1.5px solid var(--line);border-radius:18px;background:var(--panel);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
-.aff img{height:72%;max-width:100%;object-fit:contain;border-radius:12px}
-.aff span{font-weight:700;font-size:15px;letter-spacing:.04em}
-.aff-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
-.aff-dots i{width:7px;height:7px;border-radius:50%;background:rgba(236,220,176,.35)}
-.aff-dots i.on{background:var(--gold)}
+.fam{border:1.5px solid var(--line);border-radius:18px;background:var(--panel);padding:14px}
+.fam-label{text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px}
+.fam-lead{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid rgba(214,190,130,.3)}
+.fam-lead img{width:92px;height:92px;object-fit:cover;border-radius:14px;flex:0 0 92px}
+.fam-lead b{display:block;font-size:18px}
+.fam-lead small{display:block;font-size:13px;color:#fff6dc;margin-top:3px;line-height:1.35}
+.fam-sub{text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:10px 0 8px}
+.fam-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fam-grid a{border:1px solid rgba(214,190,130,.4);border-radius:14px;padding:10px;text-align:center;background:rgba(27,29,6,.35)}
+.fam-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.fam-grid b{display:block;font-size:14px;margin-top:8px}
+.fam-grid small{display:block;font-size:12px;color:var(--gold2);margin-top:2px}
 .card{border:1.5px solid var(--line);border-radius:18px;background:var(--panel);padding:16px 18px;margin-top:16px}
 .card h2{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;margin-bottom:8px}
 .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid rgba(214,190,130,.22);font-size:15px}
@@ -153,19 +154,22 @@ svg{display:block}
 
     <!-- PAGE 0: INFO -->
     <section class="page" aria-label="Info">
-      <div class="aff-label">WebWalker Family</div>
-      <div class="aff" id="aff">
-        <a href="https://dieseldaddisposal.com" target="_blank" rel="noopener">
-          <img src="dieseldad.jpg" alt="Diesel Dad Disposal"><span>Diesel Dad Disposal</span>
+      <div class="fam">
+        <div class="fam-label">Website by</div>
+        <a class="fam-lead" href="mailto:webwalker.world@gmail.com?subject=Website%20inquiry">
+          <img src="webwalker.jpg" alt="WebWalker LLC">
+          <span><b>WebWalker LLC</b><small>Web design &amp; AI for local business<br>webwalker.world@gmail.com</small></span>
         </a>
-        <a href="https://webwalker.world" target="_blank" rel="noopener">
-          <img src="webwalker.jpg" alt="WebWalker LLC"><span>WebWalker LLC</span>
-        </a>
-        <a href="https://findtoflip.com" target="_blank" rel="noopener">
-          <img src="findtoflip.jpg" alt="FindtoFlip"><span>FindtoFlip</span>
-        </a>
+        <div class="fam-sub">See our work</div>
+        <div class="fam-grid">
+          <a href="https://dieseldaddisposal.com" target="_blank" rel="noopener">
+            <img src="dieseldad.jpg" alt="Diesel Dad Disposal"><b>Diesel Dad Disposal</b><small>View site &rarr;</small>
+          </a>
+          <a href="https://g2peterson.github.io/find2flip/" target="_blank" rel="noopener">
+            <img src="findtoflip.jpg" alt="FindtoFlip"><b>FindtoFlip</b><small>View site &rarr;</small>
+          </a>
+        </div>
       </div>
-      <div class="aff-dots" id="affDots"><i class="on"></i><i></i><i></i></div>
 
       <div class="card">
         <h2>Visit Us <span class="sample">sample</span></h2>
@@ -180,7 +184,7 @@ svg{display:block}
         <div class="row"><span>Sat</span><span>9:00 am – 5:00 pm</span></div>
         <div class="row"><span>Sun</span><span>Closed</span></div>
       </div>
-      <p class="credit">Website by <a href="https://webwalker.world" target="_blank" rel="noopener">WebWalker LLC</a></p>
+      <p class="credit">Website by <a href="mailto:webwalker.world@gmail.com?subject=Website%20inquiry">WebWalker LLC</a></p>
     </section>
 
     <!-- PAGE 1: HOME -->
@@ -298,12 +302,6 @@ svg{display:block}
     if (e.target.closest('[data-close]') || e.target.classList.contains('overlay')) closeAll();
   });
   $('#menuBtn').addEventListener('click', () => $('#menu').classList.add('open'));
-
-  const aff = $('#aff'), affDots = $$('#affDots i');
-  aff.addEventListener('scroll', () => {
-    const n = Math.round(aff.scrollLeft / (aff.scrollWidth - aff.clientWidth || 1) * 2);
-    affDots.forEach((d, k) => d.classList.toggle('on', k === n));
-  }, { passive: true });
 
   requestAnimationFrame(() => goTo(1, false));
   window.addEventListener('load', () => goTo(current, false));
